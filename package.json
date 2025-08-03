@@ -1,0 +1,37 @@
+{
+  "name": "simple-http-server",
+  "version": "1.0.0",
+  "description": "A simple Node.js HTTP server that serves HTML pages with resource testing and Datadog monitoring",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test:small": "node test-process.js --batch-size=100",
+    "test:medium": "node test-process.js --batch-size=1000",
+    "test:large": "node test-process.js --batch-size=5000",
+    "test:xl": "node test-process.js --batch-size=10000",
+    "test:keep-alive": "node test-process.js --batch-size=1000 --keep-alive --hold-resources",
+    "test:persistent": "node test-process.js --batch-size=2000 --keep-alive --hold-resources --continuous-monitoring",
+    "monitor": "node monitor.js",
+    "apm:test": "node test-process.js --batch-size=1000",
+    "apm:benchmark": "node apm-benchmark.js",
+    "apm:quick": "node quick-test.js",
+    "simple:test": "node simple-test-process.js 1000",
+    "simple:keep": "node simple-test-process.js 1500 --keep-alive",
+    "simple:hold": "node simple-test-process.js 1000 --keep-alive --hold-resources",
+    "minimal:test": "node minimal-test.js 1000",
+    "minimal:keep": "node minimal-test.js 1500 --keep-alive",
+    "minimal:hold": "node minimal-test.js 1000 --keep-alive --hold-resources",
+    "install:deps": "npm install"
+  },
+  "keywords": ["nodejs", "http", "server", "html", "monitoring", "datadog"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dd-trace": "^3.13.2",
+    "pidusage": "^3.0.2"
+  },
+  "devDependencies": {
+    "dotenv": "^16.3.1"
+  }
+}
